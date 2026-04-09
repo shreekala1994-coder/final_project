@@ -1,0 +1,84 @@
+{% extends 'nav_customer.html' %}
+{% block content %}
+
+
+
+<div class="container mt-4 flex-grow-1">
+    <div class="row">
+
+        {% for p in product %}
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mt-4 customer_home-card">
+
+            <div class="card shadow-lg h-100">
+
+                <div class="d-flex justify-content-center mt-3">
+                    <img src="{{ p.Image.url }}" class="img-fluid card-img-top"
+                        style="width: 200px; height:200px; object-fit: cover;" alt="Product Image">
+                </div>
+
+                <div class="card-body text-start">
+                    <p>Product:{{ p.product_name }}</p>
+                    <p>Description:{{ p.product_description }}</p>
+                    <p>Price: Rs. ₹{{ p.product_price }}.00</p>
+                    <p>Quantity: {{ p.product_quantity }}</p>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'view_product_detail' p.id %}" class="btn btn-primary">🔍 View More</a>
+                        <!-- <button class="btn btn-primary">View More</button> -->
+
+                        <a href="{% url 'add_cart' p.id %}" class="btn btn-warning">🛒 Add to Cart</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+</div>
+<!-- <br><br><br><br><br><br> -->
+
+
+<footer class="bg-dark text-light pt-4 mt-5 ">
+    <div class="container">
+        <div class="row">
+
+            <!-- About -->
+            <div class="col-md-4">
+                <h5>MyShop</h5>
+                <p>Your one-stop solution for all products. Quality items at best prices.</p>
+            </div>
+
+            <!-- Links -->
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home_page'%}" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Products</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Cart</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">About us</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Email: support@myshop.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Chennai</p>
+            </div>
+
+        </div>
+
+        <hr class="bg-light">
+
+        <div class="text-center pb-3">
+            <p class="mb-0">&copy; 2026 MyShop. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+{% endblock %}

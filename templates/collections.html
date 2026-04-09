@@ -1,0 +1,11 @@
+{% extends 'nav_customer.html' %}
+{% block content %}
+
+<select class="form-control" name="select">
+    <option value="">-- Select Category --</option>
+    {% for c in category %}
+    <option value="{{ c.id }}">{{ c.category_name }}</option>
+    {% endfor %}
+</select>
+
+{% endblock %}

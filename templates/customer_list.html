@@ -1,0 +1,56 @@
+{% extends 'nav_admin.html' %}
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-success">
+    {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+
+<div class="col-md-12 mt-5">
+    <div class="table-responsive mt-3">
+        <table class="table  table-striped table-hover text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <!-- <th>Category</th> -->
+                    <th>Gender</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </tr>
+            </thead> 
+            {% for u in user %}
+            <tr>
+                <td>{{u.id}}</td>
+                <td>{{u.customer.first_name}} {{u.customer.last_name}}</td>
+                <!-- <td>{{u.category.category_name}}</td> -->
+                <td>{{u.customer_gender}}</td>
+                <td>{{u.customer_address}}</td>
+                <td>{{u.customer_phone}}</td>
+                <td>{{u.customer.email}}</td>
+                <td>{{u.customer_age}}</td>
+                <td>
+                    <img src="{{u.Image.url}}" width="100px" class="img-fluid" alt="">
+                </td>
+                <td>
+                    <a href="{% url 'Delete_customer' u.customer.id %}"><button class="btn btn-danger btn-sm">Remove</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        
+    </div>
+</div>
+
+
+{% endblock %}

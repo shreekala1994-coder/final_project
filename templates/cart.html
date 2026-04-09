@@ -1,0 +1,179 @@
+{% extends 'nav_customer.html' %}
+{% block content %}
+
+<div class="container mt-4 d-flex flex-column min-vh-100">
+    <h2 class="text-center mb-4">🛒 Your Cart</h2>
+
+    {% if items %}
+    <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action 1</th>
+                    <th>Action 2</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>
+                        <img src="{{ item.product.Image.url }}" width="80" class="img-fluid rounded">
+                    </td>
+
+                    <td>{{ item.product.product_name }}</td>
+
+                    <td>{{ item.product.product_description }}</td>
+
+                    <td>₹{{ item.product.product_price }}</td>
+
+                    <td>
+                        <div class="d-flex justify-content-center align-items-center">
+                            <a href="{% url 'decrease' item.id %}" class="btn btn-danger btn-sm me-2">−</a>
+
+                            <span class="fw-bold">{{ item.quantity }}</span>
+
+                            <a href="{% url 'increase' item.id %}" class="btn btn-success btn-sm ms-2">+</a>
+                        </div>
+                    </td>
+
+                    <td>₹{{ item.total_price }}</td>
+
+                    <td>
+                        <!-- <a href="{% url 'buy_now' item.id %}" class="btn btn-success btn-sm">
+                             Buy Now
+                        </a> -->
+                        <!-- <a href="{% url 'purchase_cart' item.id %}">
+                            <button class="btn btn-success" onclick="buyNow()">Buy Now</button>
+                        </a> -->
+
+                        <!-- <a href="{% url 'purchase_cart' item.id %}" class="btn btn-success btn-sm">
+                            Buy Now
+                        </a> -->
+
+
+                        <button class="btn btn-success btn-sm" onclick="buyNow({{item.id }})">
+                            Buy Now
+                        </button>
+
+                    </td>
+                    <td>
+                        <a href="{% url 'remove' item.id %}" class="btn btn-warning btn-sm">
+                            ❌ Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-end">
+        <h4 class="mt-3">Total Amount: <span class="text-success">₹{{ total }}</span></h4>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info text-center">
+        Your cart is empty 🛒
+    </div>
+    {% endif %}
+</div>
+
+<div class="text-center mt-3">
+
+    <!-- <h4>Total Amount: ₹{{ total }}</h4> -->
+
+    <!-- ✅ Checkout Button -->
+    <a href="{% url 'checkout' %}" class="btn btn-success mt-2">
+        💳 Checkout
+    </a>
+
+</div>
+
+{% if buy_message %}
+<!-- Modal -->
+<div class="modal fade show" id="buyModal" tabindex="-1" aria-hidden="true"
+    style="display:block; background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Purchase Success</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    onclick="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+                <p>{{ buy_message }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function closeModal() {
+        var modal = document.getElementById('buyModal');
+        modal.style.display = 'none';
+    }
+</script>
+{% endif %}
+<script>
+    function buyNow(id) {
+        alert("✅ Product purchased successfully!");
+        window.location.href = "/purchase/cart/" + id + "/";
+    }
+</script>
+
+
+<footer class="bg-dark text-light pt-4 mt-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- About -->
+            <div class="col-md-4">
+                <h5>MyShop</h5>
+                <p>Your one-stop solution for all products. Quality items at best prices.</p>
+            </div>
+
+            <!-- Links -->
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home_page'%}" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Products</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Cart</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">About us</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Email: support@myshop.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Chennai</p>
+            </div>
+
+        </div>
+
+        <hr class="bg-light">
+
+        <div class="text-center pb-3">
+            <p class="mb-0">&copy; 2026 MyShop. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+{% endblock %}

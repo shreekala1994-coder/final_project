@@ -1,0 +1,94 @@
+{% extends 'nav_customer.html' %}
+
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }}">
+    {{ message }}
+    <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
+</div>
+{% endfor %}
+{% endif %}
+
+
+<div class="container mt-5"> 
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>User Profile Details</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Profile Details -->
+                <br><br>
+                <div class="col-md-8">
+                    <h5 class="mb-4"><strong>Personal Information</strong></h5>
+                    <p><strong>Name:</strong> {{ user.customer.first_name }} {{ user.customer.last_name }}</p>
+                    <p><strong>Username:</strong> {{ user.customer.username }}</p>
+                    <p><strong>Age:</strong> {{ user.customer_age }}</p>
+                    <!-- <p><strong>Category:</strong> {{ user.category.category_name }}</p> -->
+                    <p><strong>Gender:</strong> {{ user.customer_gender }}</p>
+                    <p><strong>Place:</strong> {{ user.customer_address }}</p>
+                    <p><strong>Phone:</strong> {{ user.customer_phone }}</p>
+                    <p><strong>Email:</strong> {{ user.customer.email }}</p>
+                </div>
+                
+                <!-- Profile Image -->
+                <div class="col-md-4 text-center">                    
+                    <h5 class="mb-4"><strong>Profile Picture</strong></h5>
+                    <img src="{{ user.Image.url }}" class="img-fluid img-thumbnail rounded-circle mb-3"
+                        alt="Profile Picture" style="width: 150px; height: 150px;">
+                    <div>
+                        <a href="{% url 'edit_customer' user.customer.id %}" class="btn btn-warning btn-block mt-2">Edit
+                            Profile</a>
+                        <a href="{% url 'change_password' %}" class="btn btn-danger btn-block mt-2">Reset Password</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<footer class="bg-dark text-light pt-4 mt-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- About -->
+            <div class="col-md-4">
+                <h5>MyShop</h5>
+                <p>Your one-stop solution for all products. Quality items at best prices.</p>
+            </div>
+
+            <!-- Links -->
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home_page'%}" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Products</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Cart</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">About us</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Email: support@myshop.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Chennai</p>
+            </div>
+
+        </div>
+
+        <hr class="bg-light">
+
+        <div class="text-center pb-3">
+            <p class="mb-0">&copy; 2026 MyShop. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+{% endblock %}
