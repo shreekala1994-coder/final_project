@@ -1,2 +1,2 @@
 # final_project
-final_project description
+E-commerce project
